@@ -1,27 +1,45 @@
 # Calina
 
-ПК-игра для Windows (в разработке). 3D-сцена на Three.js + Vite.
+Нативная ПК-игра для **Windows** на движке **Godot 4.3**.
 
-## Запуск
+## Что есть сейчас
+
+- Прямоугольное помещение **12 × 8 × 3.2 м** (пол, стены, потолок, плинтус)
+- **6 потолочных панельных ламп** с тёплым светом и тенями
+- Управление от первого лица: клик → захват мыши, **WASD**, **Esc**
+
+## Windows (.exe)
+
+Сборка: `game/export/windows/Calina.exe` (после экспорта).
+
+Локально в Godot Editor:
+
+1. Откройте папку `game` в Godot 4.3
+2. **Project → Export → Windows Desktop → Export Project**
+
+Из командной строки (нужны export templates 4.3):
 
 ```bash
-cd game
-npm install
-npm run dev
+godot --headless --path game --export-release "Windows Desktop" game/export/windows/Calina.exe
 ```
 
-Откройте локальный URL из терминала. Клик по экрану — захват мыши, WASD — ходьба.
-
-## Сейчас в сцене
-
-- Прямоугольное помещение 12 × 8 × 3.2 м (пол, стены, потолок, плинтус)
-- 6 потолочных панельных ламп с тёплым точечным светом и тенями
-
-## Сборка
+## Запуск из редактора
 
 ```bash
-cd game
-npm run build
+godot --path game
 ```
 
-Позже добавим упаковку в `.exe` через Electron.
+Или откройте `game/project.godot` в Godot 4.3 и нажмите Play.
+
+## Структура
+
+```
+game/
+  project.godot
+  scenes/main.tscn
+  scripts/room_builder.gd
+  scripts/player.gd
+  export_presets.cfg
+```
+
+Прототип на Three.js (браузер) сохранён в `archive/web-prototype/` — основной путь развития: Godot → Windows `.exe`.
