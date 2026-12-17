@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calina — Распутай сеть</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <div class="brand-text">
+            <p class="brand-name">Calina</p>
+            <p class="brand-sub">Распутай сеть</p>
+          </div>
+        </div>
+        <div class="stats" aria-live="polite">
+          <div class="stat">
+            <span class="stat-label">Уровень</span>
+            <span class="stat-value" id="level-label">1</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Пересечения</span>
+            <span class="stat-value" id="cross-label">0</span>
+          </div>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn ghost" id="restart-btn">Сначала</button>
+          <button type="button" class="btn ghost" id="levels-btn">Уровни</button>
+        </div>
+      </header>
+
+      <main class="stage">
+        <canvas id="board" width="960" height="640" aria-label="Игровое поле"></canvas>
+        <p class="hint" id="hint">Перетаскивай узлы, пока кабели не перестанут пересекаться</p>
+      </main>
+
+      <div class="overlay hidden" id="win-overlay" role="dialog" aria-modal="true">
+        <div class="panel">
+          <p class="panel-kicker">Сеть восстановлена</p>
+          <h2 class="panel-title" id="win-title">Уровень пройден</h2>
+          <p class="panel-copy" id="win-copy">Все кабели лежат без пересечений.</p>
+          <div class="panel-actions">
+            <button type="button" class="btn primary" id="next-btn">Дальше</button>
+            <button type="button" class="btn ghost" id="replay-btn">Ещё раз</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="overlay hidden" id="levels-overlay" role="dialog" aria-modal="true">
+        <div class="panel levels-panel">
+          <p class="panel-kicker">Прогресс</p>
+          <h2 class="panel-title">Выбор уровня</h2>
+          <div class="level-grid" id="level-grid"></div>
+          <div class="panel-actions">
+            <button type="button" class="btn ghost" id="close-levels-btn">Закрыть</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
