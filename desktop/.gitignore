@@ -1,0 +1,10 @@
+.godot/
+*.translation
+export/windows/*
+export/linux/*
+!export/windows/.gitkeep
+!export/linux/.gitkeep
+*.exe
+*.x86_64
+*.pck
+.import/
